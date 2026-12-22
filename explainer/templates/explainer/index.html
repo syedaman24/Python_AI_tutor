@@ -1,0 +1,85 @@
+{% extends "explainer/base.html" %}
+{% block title %}New analysis · TraceLab{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-line"></span> PYTHON CONCEPT CHECK</p>
+    <h1>Make the code <em>make sense.</em></h1>
+    <p class="lede">Share what you expected. We’ll find the idea behind the mismatch and trace your code one step at a time.</p>
+  </div>
+  <div class="heading-stamp"><span class="stamp-icon">↳</span><span>Understand<br>the why</span></div>
+</div>
+{% if catalogue_count == 0 %}
+  <div class="notice notice-warm" role="status"><strong>Catalogue not seeded yet.</strong> Ollama can still provide a general coaching response, but misconception matching will be unavailable. Run <code>python manage.py seed_misconceptions</code> to enable matching.</div>
+{% endif %}
+{% if ai_error %}
+  <div class="notice notice-warm" role="alert"><strong>AI analysis is required.</strong> {{ ai_error }} Make sure Ollama is running with the configured model, then retry.</div>
+{% endif %}
+<div class="workspace-grid">
+  <section class="panel form-panel" aria-labelledby="submission-title">
+    <div class="panel-head">
+      <div><p class="eyebrow">01 / YOUR EXAMPLE</p><h2 id="submission-title">Start with the mismatch</h2></div>
+      <span class="quiet-chip">~ 2 minutes</span>
+    </div>
+    <form method="post" action="{% url 'explainer:analyze' %}" class="submission-form">
+      {% csrf_token %}
+      <div class="notice notice-neutral"><strong>AI coach required.</strong> Each successful analysis uses Ollama on this computer. Your code, trace, and a short summary of previous attempts linked to your signed-in student account are included so the coach can personalize its advice. If Ollama is unavailable, no result is saved.</div>
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="field">
+        <div class="label-row"><label for="{{ form.code.id_for_label }}">Your Python code</label><span class="field-hint">Python 3 · max 5,000 characters</span></div>
+        {{ form.code }}
+        {% for error in form.code.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="{{ form.note.id_for_label }}">What did you expect to happen?</label><span class="field-hint">English or Hinglish · 500 characters</span></div>
+        {{ form.note }}
+        {% for error in form.note.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="{{ form.expected_output.id_for_label }}">Expected output <span class="optional">(optional)</span></label>
+        {{ form.expected_output }}
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="{{ form.sample_input.id_for_label }}">{{ form.sample_input.label }}</label><span class="field-hint">One response per line · optional</span></div>
+        {{ form.sample_input }}
+        {% for error in form.sample_input.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <fieldset class="level-picker">
+        <legend>How much detail would help?</legend>
+        <div class="level-options">
+          {% for value, label in form.level.field.choices %}
+          <label class="level-option">
+            <input type="radio" name="level" value="{{ value }}" {% if form.level.value == value or not form.level.value and value == "normal" %}checked{% endif %}>
+            <span class="level-card"><strong>{{ label }}</strong><small>{% if value == "simple" %}A quick, plain-language answer{% elif value == "normal" %}A little context and an example{% else %}The deeper Python rule{% endif %}</small></span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <button class="button button-primary submit-button" type="submit"><span>Analyze my code</span><span aria-hidden="true">↗</span></button>
+      <p class="form-footnote"><span aria-hidden="true">⌁</span> Your snippet runs in a restricted subprocess. No files or network access.</p>
+    </form>
+  </section>
+  <aside class="guide-column">
+    <section class="guide-card guide-dark">
+      <div class="guide-topline"><span class="guide-number">01</span><span>THE IDEA</span></div>
+      <h3>Not just what went wrong.<br><em>Why it felt right.</em></h3>
+      <p>We connect your code and your own words to a Python concept, then explain it without the jargon.</p>
+      <div class="concept-sketch" aria-hidden="true">
+        <span class="sketch-node node-you">your idea</span><span class="sketch-connector"></span><span class="sketch-node node-python">Python rule</span><span class="sketch-arrow">↘</span><span class="sketch-result">clearer mental model</span>
+      </div>
+    </section>
+    <section class="guide-card">
+      <div class="guide-topline"><span class="guide-number guide-number-teal">02</span><span>THE TRACE</span></div>
+      <h3>Follow every value.</h3>
+      <p>Step through executed lines, watch variables change, and see when two names point to the same object.</p>
+      <div class="trace-preview" aria-hidden="true">
+        <span class="trace-line"><b>01</b><code>items = [1, 2]</code><i></i></span>
+        <span class="trace-line trace-current"><b>02</b><code>alias = items</code><i>●</i></span>
+        <span class="trace-line"><b>03</b><code>alias.append(3)</code><i></i></span>
+        <span class="trace-link">same object ↗</span>
+      </div>
+    </section>
+    <div class="privacy-note"><span class="privacy-icon">⌑</span><span><strong>Made for learning, not grading.</strong><br>AI requests go to Ollama on this computer, not a hosted AI service. Your learning history is linked to your signed-in student ID.</span></div>
+  </aside>
+</div>
+{% endblock %}

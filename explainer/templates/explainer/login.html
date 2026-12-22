@@ -1,0 +1,22 @@
+{% extends "explainer/base.html" %}
+{% block title %}Sign in · TraceLab{% endblock %}
+{% block content %}
+<section class="panel auth-panel" aria-labelledby="auth-title">
+  <p class="eyebrow"><span class="eyebrow-line"></span> STUDENT ACCOUNT</p>
+  <h1 id="auth-title">Welcome <em>back.</em></h1>
+  <p class="lede">Sign in with your student ID to continue learning with your personal history.</p>
+  <form method="post" class="auth-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    {% endfor %}
+    <button class="button button-primary submit-button" type="submit"><span>Sign in</span><span aria-hidden="true">↗</span></button>
+  </form>
+  <p class="auth-switch">New to TraceLab? <a href="{% url 'explainer:register' %}">Create a student account</a></p>
+</section>
+{% endblock %}

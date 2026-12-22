@@ -1,0 +1,143 @@
+id,code,note,expected_output,label_misconception_id,second_reviewer_label
+1,items=[1]; alias=items; alias.append(2); print(items),I expected b = a to make a separate list.,[1],1,1
+2,values=[]; other=values; other.extend([4]); print(values),same variable dono ko change karta hai,[],1,1
+3,letters=['a']; second=letters; second[0]='z'; print(letters),I expected both list names to be independent.,['a'],1,1
+4,scores=[3]; copycat=scores; copycat.sort(); print(scores),Bhai same list dono ko change karta hai,[3],1,1
+5,outer=[[1]]; shallow=outer.copy(); shallow[0].append(2); print(outer),I copied the outer list and expected nested lists to separate.,[[1]],2,2
+6,matrix=[[2]]; duplicate=matrix[:]; duplicate[0].append(3); print(matrix),nested list badal gaya,[[2]],2,2
+7,rows=[[4]]; twin=rows.copy(); twin[0].append(5); print(rows),I thought the inner list was copied too.,[[4]],2,2
+8,grid=[[7]]; view=grid[:]; view[0].append(8); print(grid),Bhai shallow copy nested list ko independent samjha,[[7]],2,2
+9,def collect(values=[]): values.append(1); print(values),I thought an empty list default was new for every call.,[1],3,3
+10,"def add(item, values=[]): values.append(item); print(values)",har call par nayi list milni chahiye,['x'],3,3
+11,"def save(value, items=[]): items.append(value); print(items)",I expected a fresh default list each time.,[2],3,3
+12,def record(items=[]): items.append('a'); print(items),Bhai function call pe nayi list banegi,['a'],3,3
+13,answer=(1 is 1); print(answer),I used is to compare values and expected it to compare content.,True,4,4
+14,answer=('cat' is 'cat'); print(answer),is se value compare ho jayegi,True,4,4
+15,value=3; print(value is 3),I thought is and == compare the same thing.,True,4,4
+16,word='hi'; print(word is 'hi'),Bhai is aur equals same hai,True,4,4
+17,"def change(value): value=9; return None
+number=2; change(number); print(number)",I changed a parameter and expected the caller variable to change.,9,5,5
+18,"def reset(item): item='new'
+name='old'; reset(name); print(name)",parameter badal kar caller variable bhi badalna chahiye,new,5,5
+19,"def update(number): number=8
+value=3; update(value); print(value)",I expected reassignment inside the function to update my variable.,8,5,5
+20,"def replace(text): text='b'
+word='a'; replace(word); print(word)",Bhai parameter reassign kiya toh original badlega,b,5,5
+21,"def increase(number): number += 1
+answer=increase(4); print(answer)",I modified a parameter inside a function but forgot to return it.,5,6,6
+22,"def add_one(value): value=value+1
+result=add_one(2); print(result)",parameter change kiya lekin wapas nahi mila,3,6,6
+23,"def change(amount): amount *= 2
+print(change(6))",I expected the changed number to come back without return.,12,6,6
+24,"def bump(count): count += 1
+print(bump(1))",Bhai function me value badli toh caller ko milni chahiye,2,6,6
+25,"total=0
+def change(): total=total+1
+change(); print(total)",I assigned a global name inside a function and expected it to update.,1,7,7
+26,"score=2
+def update(): score=score+3
+update(); print(score)",global value function me badalni chahiye,5,7,7
+27,"count=1
+def add(): count += 1
+add(); print(count)",I expected a function assignment to change the global.,2,7,7
+28,"value=4
+def set_value(): value=value*2
+set_value(); print(value)",Bhai global variable ko function me update kiya,8,7,7
+29,"def double(x): return x*2
+double(3)",I called a function but forgot to store or use its return value.,6,8,8
+30,"def get_value(): return 8
+get_value()",result ko store kiye bina use kar raha hun,8,8,8
+31,"def add(a,b): return a+b
+add(2,3)",I thought calling the function automatically saved the answer.,5,8,8
+32,"def square(n): return n*n
+square(4)",Bhai function result ko use nahi kiya,16,8,8
+33,"for i in range(1,4): print(i)","I expected range(a, b) to include b.",1 2 3 4,9,9
+34,"for n in range(2,5): print(n)",range me last number bhi ana chahiye,2 3 4 5,9,9
+35,"for x in range(0,3): print(x)",I thought the range stop value was included.,0 1 2 3,9,9
+36,"for step in range(1,6): print(step)",Bhai range stop is inclusive,1 2 3 4 5 6,9,9
+37,"items=[1,2];
+for i in range(len(items)): print(items[i+1])",I thought range(len(x)) could index one past the list.,1 2,10,10
+38,"values=[3,4];
+for i in range(len(values)): print(values[i+1])",list ke bahar index jayega,3 4,10,10
+39,"nums=[5,6];
+for i in range(len(nums)): print(nums[i+1])",I added one to the last valid index and got an error.,5 6,10,10
+40,"letters=['a','b'];
+for i in range(len(letters)): print(letters[i+1])",Bhai range len mein next index bhi hai,a b,10,10
+41,"items=[1,2];
+for item in items: items.remove(item)",I changed a list while looping and expected every item to behave normally.,[],11,11
+42,"values=[1,2];
+for value in values: values.append(3)",loop chalate hue list add remove ki,"[1,2]",11,11
+43,"nums=[2,3];
+for n in nums: nums.pop()",I thought removing items while iterating was safe.,[],11,11
+44,"letters=['a','b'];
+for letter in letters: letters.append('x')",Bhai loop mein list change karna safe hai,"['a','b']",11,11
+45,"i=0
+while i<3: print(i)",I thought a while condition variable would update by itself.,0 1 2,12,12
+46,"count=1
+while count<4: print(count)",condition khud badal jayegi,1 2 3,12,12
+47,"n=0
+while n!=2: print(n)",I expected the while loop to advance automatically.,0 1,12,12
+48,"x=5
+while x>0: print(x)",Bhai while variable apne aap update hoga,5 4 3 2 1,12,12
+49,answer=5/2; print(answer),I used / and expected whole-number division.,2,13,13
+50,value=7/2; print(value),division se integer mil jana chahiye,3,13,13
+51,result=9/3; print(result),I expected an integer from the / operator.,3,13,13
+52,total=8/4; print(total),Bhai slash se whole number milega,2,13,13
+53,age=input(); print(age+1),I used input directly in arithmetic and expected a number.,15,14,14
+54,number=input(); answer=number*2; print(answer),input se seedha number milega,8,14,14
+55,value=input(); print(value-1),I thought input() returned an integer.,4,14,14
+56,count=input(); result=count+3; print(result),Bhai input se number aata hai,7,14,14
+57,if value = 2: print(value),I used = or == and thought both check values.,True,15,15
+58,if count = 1: print(count),assignment aur compare ek hi hai,1,15,15
+59,if answer = 4: print(answer),I thought one equals sign compares values.,4,15,15
+60,if score = 9: print(score),Bhai equals sign se compare ho jayega,9,15,15
+61,name='Ada'; name[0]='z'; print(name),I tried s[0] = x and expected the string to change.,zda,16,16
+62,word='cat'; word[1]='u'; print(word),string ka character badal jayega,cut,16,16
+63,text='hello'; text[0]='H'; print(text),I thought strings could be changed in place.,Hello,16,16
+64,label='dog'; label[2]='t'; print(label),Bhai string ke andar character change hota hai,dot,16,16
+65,print(0.1+0.2 == 0.3),I compared 0.1 + 0.2 directly with 0.3.,True,17,17
+66,answer=0.1+0.2; print(answer==0.3),decimal add exact answer dega,True,17,17
+67,print(0.1+0.2 == 0.3),I expected float arithmetic to be exact.,True,17,17
+68,total=0.1+0.2; print(total==0.3),Bhai decimal values exact hoti hain,True,17,17
+69,"def result(): print(5)
+answer=result(); print(answer)",I printed a result and thought the function returned it.,5,18,18
+70,"def show(): print('ok')
+value=show(); print(value)",print aur return same hai,ok,18,18
+71,"def calculate(): print(3+4)
+answer=calculate(); print(answer)",I thought print gives a value back to the caller.,7,18,18
+72,"def display(): print(9)
+result=display(); print(result)",Bhai print aur return same hai,9,18,18
+73,"def show(): print(5)
+answer=show(); print(answer)",I assigned a print-only function call and expected a value.,5,19,19
+74,"def emit(): print('hi')
+value=emit(); print(value)",print wale function ka result milega,hi,19,19
+75,"def display(): print(2)
+result=display(); print(result)",I expected a print-only function to return its printed text.,2,19,19
+76,"def announce(): print(8)
+answer=announce(); print(answer)",Bhai print function se value milti hai,8,19,19
+77,"def first(values):
+ for value in values:
+  return value",I put return inside a loop and expected it to run after the loop.,1 2 3,20,20
+78,"def find(items):
+ for item in items:
+  return item",return loop ke baad chalega,a b,20,20
+79,"def take(numbers):
+ for number in numbers:
+  return number",I expected the function to finish the loop before returning.,4 5,20,20
+80,"def pick(words):
+ for word in words:
+  return word",Bhai return after loop hoga,x y,20,20
+81,"numbers=[1,2,3]; print(sum(numbers))",,6,0,0
+82,name='Ada'; print(name.upper()),,ADA,0,0
+83,"def twice(x): return x*2
+print(twice(3))",,6,0,0
+84,for item in range(3): print(item),,0 1 2,0,0
+85,answer=int('12')+1; print(answer),,13,0,0
+86,"items=[1,2]; copy=items.copy(); copy.append(3); print(items)",,"[1,2]",0,0
+87,"value=0.1+0.2; print(round(value,1))",,0.3,0,0
+88,text='cat'; print('b'+text[1:]),,bat,0,0
+89,"def add(a,b): return a+b
+print(add(2,4))",,6,0,0
+90,"count=0
+while count<2: count+=1
+print(count)",,2,0,0

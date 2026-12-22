@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c18">
+  <title>{% block title %}TraceLab · Python learning studio{% endblock %}</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("tracelab-theme"); } catch (error) {}
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'explainer/css/style.css' %}?v=20261218-1">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="{% url 'explainer:index' %}" aria-label="TraceLab home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Trace<span class="brand-accent">Lab</span><small>PYTHON LEARNING STUDIO</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'explainer:index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">New analysis</a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'explainer:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">My progress</a>
+      <form method="post" action="{% url 'explainer:logout' %}" class="nav-logout">{% csrf_token %}<button type="submit">Sign out</button></form>
+      {% else %}
+      <a href="{% url 'explainer:login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">Sign in</a>
+      <a href="{% url 'explainer:register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">Register</a>
+      {% endif %}
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+      <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-icon">☾</span></span>
+      <span class="theme-toggle-label">Theme</span>
+    </button>
+    <div class="topbar-note"><span class="status-dot"></span>{% if user.is_authenticated %}{{ user.get_username }}{% else %}Learning workspace{% endif %}</div>
+  </header>
+  <main id="main-content" class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>TraceLab <span aria-hidden="true">·</span> Learn by seeing what Python does.</span>
+    <span>Student code is traced in a separate, restricted process.</span>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector(".theme-toggle");
+      var icon = document.querySelector(".theme-toggle-icon");
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      function update(theme) {
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        button.setAttribute("aria-pressed", String(theme === "light"));
+        icon.textContent = theme === "dark" ? "☾" : "☀";
+        themeMeta.setAttribute("content", theme === "dark" ? "#090c18" : "#f6f3ea");
+      }
+      update(root.getAttribute("data-theme") || "dark");
+      button.addEventListener("click", function () {
+        var theme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        update(theme);
+        try { localStorage.setItem("tracelab-theme", theme); } catch (error) {}
+      });
+      if (window.matchMedia("(pointer:fine)").matches) {
+        window.addEventListener("pointermove", function (event) {
+          root.style.setProperty("--pointer-x", event.clientX + "px");
+          root.style.setProperty("--pointer-y", event.clientY + "px");
+        }, { passive: true });
+      }
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

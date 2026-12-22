@@ -1,0 +1,196 @@
+{% extends "explainer/base.html" %}
+{% load static %}
+{% block title %}Your explanation · TraceLab{% endblock %}
+{% block content %}
+<div class="result-toolbar">
+  <a class="back-link" href="{% url 'explainer:index' %}">← New analysis</a>
+  <span class="result-id">ANALYSIS <b>#{{ submission.pk }}</b></span>
+  <a class="button button-outline button-small" href="{% url 'explainer:dashboard' %}">Class dashboard <span aria-hidden="true">↗</span></a>
+</div>
+{% if syntax_error %}<div class="notice notice-warm" role="alert"><strong>We couldn’t trace this syntax yet.</strong> {{ syntax_error }}</div>{% endif %}
+{% if ai_error %}<div class="notice notice-warm" role="alert"><strong>AI coaching is required.</strong> {{ ai_error }} Your saved analysis was not changed.</div>{% endif %}
+<section class="result-hero">
+  <div class="result-title-wrap">
+    <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CODE, DECODED</p>
+    <h1>{% if misconception %}Aha, this is about <em>{{ misconception.name|lower }}.</em>{% elif swap_detected %}This looks like a <em>swap-order issue.</em>{% else %}Let’s find the <em>missing piece.</em>{% endif %}</h1>
+    <p class="lede">{% if misconception %}{{ misconception.description }}{% elif swap_detected %}The code overwrites one value before it can be assigned to the other variable.{% else %}We don’t have enough evidence to name one idea yet. A quick check will help narrow it down.{% endif %}</p>
+  </div>
+  <div class="confidence-panel">
+    <span class="confidence-label">MATCH CONFIDENCE</span>
+    <strong>{{ confidence_percent }}<small>%</small></strong>
+    <div class="confidence-track"><span style="width:{{ confidence_percent }}%"></span></div>
+    <span class="confidence-foot">{% if misconception %}Best match{% else %}More context needed{% endif %}</span>
+  </div>
+</section>
+{% if needs_clarification %}
+<section class="clarify-card panel" aria-labelledby="clarify-title">
+  <div class="clarify-mark" aria-hidden="true">?</div>
+  <div class="clarify-content"><p class="eyebrow">ONE QUICK CHECK</p><h2 id="clarify-title">{{ clarifying_question }}</h2><p>Your answer helps us avoid making a guess.</p></div>
+  <form method="post" action="{% url 'explainer:clarify' %}" class="clarify-actions">
+    {% csrf_token %}<input type="hidden" name="submission_id" value="{{ submission.pk }}">
+    <button class="button button-primary" name="answer" value="yes" type="submit">Yes, that’s right</button>
+    <button class="button button-outline" name="answer" value="no" type="submit">No, not quite</button>
+  </form>
+</section>
+{% elif not misconception and not swap_detected %}
+<section class="notice notice-neutral"><strong>No catalogue match yet.</strong> The code trace below is still available. Try adding a specific expectation to your note.</section>
+{% endif %}
+<div class="result-tabs" data-result-tabs>
+  <div class="tab-dock" role="tablist" aria-label="Result destinations" aria-orientation="horizontal">
+    <span class="tab-indicator" aria-hidden="true"></span>
+    <button type="button" id="tab-explanation" class="result-tab active" role="tab" aria-selected="true" aria-controls="panel-explanation" tabindex="0" data-tab-index="0">
+      <span class="tab-icon" aria-hidden="true">01</span><span><b>Explanation</b><small>mental model</small></span>
+    </button>
+    <button type="button" id="tab-trace" class="result-tab" role="tab" aria-selected="false" aria-controls="panel-trace" tabindex="-1" data-tab-index="1">
+      <span class="tab-icon" aria-hidden="true">02</span><span><b>Trace</b><small>step by step</small></span>
+    </button>
+    <button type="button" id="tab-coach" class="result-tab" role="tab" aria-selected="false" aria-controls="panel-coach" tabindex="-1" data-tab-index="2">
+      <span class="tab-icon" aria-hidden="true">03</span><span><b>AI coach</b><small>next step</small></span>
+    </button>
+    <button type="button" id="tab-practice" class="result-tab" role="tab" aria-selected="false" aria-controls="panel-practice" tabindex="-1" data-tab-index="3">
+      <span class="tab-icon" aria-hidden="true">04</span><span><b>Practice</b><small>check &amp; rate</small></span>
+    </button>
+  </div>
+  <p class="visually-hidden" id="tab-announcement" role="status" aria-live="polite"></p>
+  <div class="tab-panels">
+    <section id="panel-explanation" class="tab-panel panel explanation-panel" role="tabpanel" aria-labelledby="tab-explanation" tabindex="0">
+      <div class="panel-head explanation-head">
+        <div><p class="eyebrow">THE EXPLANATION</p><h2 id="explanation-title">A better mental model</h2></div>
+        <fieldset class="level-tabs" aria-label="Explanation detail">
+          <legend class="visually-hidden">Explanation detail</legend>
+                {% for value,label in submission.LEVELS %}
+          <button type="button" class="level-tab {% if value == submission.level %}active{% endif %}" data-level="{{ value }}" aria-pressed="{% if value == submission.level %}true{% else %}false{% endif %}">{{ label }}</button>
+          {% endfor %}
+        </fieldset>
+      </div>
+      <div class="explanation-parts" id="explanation-parts">
+        {% for key,title,text in explanations %}
+        <article class="explanation-part">
+          <span class="part-marker part-{{ key }}">{% if key == "thought" %}01{% elif key == "why" %}02{% else %}03{% endif %}</span>
+          <div><h3>{{ title }}</h3><p>{{ text }}</p>{% if key == "correct" and corrected_example %}<pre class="corrected-code"><code>{{ corrected_example }}</code></pre>{% endif %}</div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="panel-trace" class="tab-panel panel trace-panel" role="tabpanel" aria-labelledby="tab-trace" tabindex="0">
+      <div class="panel-head trace-heading">
+        <div><p class="eyebrow">VISUAL CODE TRACE</p><h2 id="trace-title">See what Python did</h2></div>
+        <span class="quiet-chip"><span class="status-dot"></span> {{ trace|length }} steps captured</span>
+      </div>
+      <div class="trace-workbench" data-trace-controls>
+        <div class="trace-code-wrap">
+          <div class="code-caption"><span>YOUR SUBMISSION</span><span>python</span></div>
+          <div class="trace-code" role="list" aria-label="Submitted Python code">
+            {% for line in code_lines %}
+            <button type="button" role="listitem" class="trace-code-line" data-line="{{ forloop.counter }}" aria-label="Show trace at line {{ forloop.counter }}"><span class="line-number">{{ forloop.counter|stringformat:"02d" }}</span><code>{{ line|default:" " }}</code></button>
+            {% empty %}<div class="trace-empty">No code was submitted.</div>
+            {% endfor %}
+          </div>
+        </div>
+        <aside class="trace-inspector" aria-live="polite">
+          <div class="inspector-head"><span class="inspector-dot"></span><span>LIVE INSPECTOR</span><b id="trace-step-label">Step 0 / {{ trace|length }}</b></div>
+          <div class="inspector-meta"><span>LINE <b id="trace-line-label">—</b></span><span>FRAME <b id="trace-function-label">global</b></span></div>
+          <div class="variable-area"><h3>Variables</h3><div id="trace-variables" class="variable-list"><p class="muted-copy">Select a trace step to inspect its values.</p></div></div>
+          <div class="svg-frame-area"><h3>Reference map</h3><svg id="trace-frame-svg" class="trace-svg" role="img" aria-label="Variable frames and shared object links" viewBox="0 0 360 150"></svg><p class="svg-caption" id="alias-caption">Shared references appear as linked names.</p></div>
+        </aside>
+      </div>
+      <div class="trace-controls">
+        <button type="button" class="control-button" id="trace-prev" aria-label="Previous trace step">← <span>Prev</span></button>
+        <button type="button" class="play-button" id="trace-play" aria-label="Play trace">▶ <span>Play</span></button>
+        <button type="button" class="control-button" id="trace-next" aria-label="Next trace step"><span>Next</span> →</button>
+        <label class="trace-slider-label" for="trace-slider"><span>STEP</span><input id="trace-slider" type="range" min="1" max="{{ trace|length|default:1 }}" value="1" {% if not trace %}disabled{% endif %}><output id="trace-slider-value">1</output></label>
+      </div>
+      <div class="stdout-strip"><span>OUTPUT SO FAR</span><pre id="trace-stdout">—</pre></div>
+      {% if trace_error %}<p class="trace-message" role="status">Trace note: {{ trace_error }}</p>{% endif %}
+    </section>
+    <section id="panel-coach" class="tab-panel panel ai-tutor-panel" role="tabpanel" aria-labelledby="tab-coach" tabindex="0">
+      <div class="panel-head">
+      <div><p class="eyebrow">PERSONALIZED AI COACH</p><h2 id="ai-tutor-title">Your next learning step</h2></div>
+        <span class="quiet-chip">Ollama · local</span>
+      </div>
+      {% if submission.ai_coach %}
+      <p class="muted-copy">This response uses your current code and trace, and may use a short summary of up to five earlier attempts linked to your student account. The AI does not replace the detector's diagnosis.</p>
+      <div class="ai-tutor-answer">
+      <article><h3>A way to think about it</h3><p>{{ submission.ai_coach.analogy }}</p></article>
+      <article><h3>A hint to reason it through</h3><p>{{ submission.ai_coach.hint }}</p></article>
+      {% if practice_exercise.available %}<article><h3>Your practice focus</h3><p>{{ practice_exercise.focus }}</p></article>{% endif %}
+      </div>
+      <p class="ai-tutor-status" role="note">{{ submission.ai_coach.message }}</p>
+      {% else %}
+      <p class="muted-copy">This older submission predates required AI coaching. Submit the code again to get a personalized response.</p>
+      {% endif %}
+    </section>
+    <section id="panel-practice" class="tab-panel practice-panel" role="tabpanel" aria-labelledby="tab-practice" tabindex="0">
+      <div class="practice-grid">
+      <section class="panel followup-panel">
+      <div class="aside-section-label"><span class="aside-icon">?</span><span>CHECK YOUR UNDERSTANDING</span></div>
+      {% if misconception %}
+      <h2>{{ misconception.followup_question }}</h2>
+      <form class="followup-form" data-url="{% url 'explainer:followup' %}">
+        {% csrf_token %}<input type="hidden" name="submission_id" value="{{ submission.pk }}">
+        {% for key,text in question_options %}
+        <label class="answer-option"><input type="radio" name="answer" value="{{ key }}"><span class="answer-key">{{ key }}</span><span>{{ text }}</span></label>
+        {% endfor %}
+        <button class="button button-dark full-width" type="submit">Check answer <span aria-hidden="true">↗</span></button>
+        <p class="followup-feedback" id="followup-feedback" role="status" aria-live="polite"></p>
+      </form>
+      {% endif %}
+      {% if practice_exercise.available %}
+      <div class="practice-ai-question">
+        <span class="practice-ai-label">NEW PRACTICE · {{ practice_exercise.focus }}</span>
+        <h3>{{ practice_exercise.question }}</h3>
+        <div class="practice-sample">
+          <div><strong>Sample input</strong><pre><code>{{ practice_exercise.sample_input }}</code></pre></div>
+          <div><strong>Expected output</strong><pre><code>{{ practice_exercise.sample_output }}</code></pre></div>
+        </div>
+        <p>Write a complete Python program that solves the problem. Your solution will be run against four test cases, including additional edge cases. It won’t be saved.</p>
+        <form class="ai-practice-form"
+              data-url="{% url 'explainer:check-practice-answer' submission.pk %}"
+              data-hint-url="{% url 'explainer:practice-hint' submission.pk %}">
+          {% csrf_token %}
+          <label for="practice-answer">Your Python solution</label>
+          <textarea id="practice-answer" class="practice-solution" name="answer" rows="10" maxlength="5000" spellcheck="false" required placeholder="Write your Python solution here…"></textarea>
+          <button class="button button-dark full-width" type="submit">Run and check my solution</button>
+          <p class="practice-answer-feedback" id="practice-answer-feedback" role="status" aria-live="polite"></p>
+          <button class="text-button practice-hint-button" id="practice-hint-button" type="button">Reveal hint 1 of 3</button>
+          <div class="practice-hint" id="practice-hint" hidden>
+            <ol id="practice-hint-list" aria-live="polite"></ol>
+          </div>
+          <p class="practice-privacy">Your program runs in the restricted tracer. Code and test results aren’t saved.</p>
+        </form>
+      </div>
+      {% else %}
+      <div class="practice-empty">
+        <p class="eyebrow">PRACTICE EXERCISE UNAVAILABLE</p>
+        <h3>This saved result has no concept-practice question yet</h3>
+        <p>Submit your code again to generate a new practice example with progressive hints and answer checking.</p>
+      </div>
+      {% endif %}
+      </section>
+      <section class="panel note-panel">
+      <p class="eyebrow">YOUR ORIGINAL NOTE</p>
+      <blockquote>“{{ submission.note }}”</blockquote>
+      {% if submission.expected_output %}<div class="expected-note"><span>EXPECTED</span><code>{{ submission.expected_output }}</code></div>{% endif %}
+      <div class="note-meta"><span>{{ submission.student.name }}</span><span>{{ submission.created_at|date:"M j, Y · g:i A" }}</span></div>
+      </section>
+      <section class="panel feedback-panel">
+      <p class="eyebrow">WAS THE TRACE HELPFUL?</p>
+      <p>Give us a quick signal so the visual trace can keep getting better.</p>
+      <form class="rating-form" data-url="{% url 'explainer:trace-feedback' submission.pk %}">
+        {% csrf_token %}<div class="rating-options" role="radiogroup" aria-label="Trace helpfulness rating">
+          {% for score in "12345" %}<label><input type="radio" name="rating" value="{{ score }}"><span aria-label="{{ score }} out of 5">{{ score }}</span></label>{% endfor %}
+        </div><button class="text-button" type="submit">Send rating <span aria-hidden="true">→</span></button>
+        <p class="feedback-status" id="rating-status" role="status">{% if feedback %}Thanks — saved as {{ feedback.rating }} out of 5.{% endif %}</p>
+      </form>
+      </section>
+      </div>
+    </section>
+  </div>
+</div>
+{{ all_explanations|json_script:"explanation-data" }}
+{{ trace|json_script:"trace-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'explainer/js/result.js' %}?v=20261211-4" defer></script>
+<script src="{% static 'explainer/js/trace.js' %}" defer></script>
+{% endblock %}

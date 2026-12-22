@@ -1,0 +1,55 @@
+"""Seed catalogue for all 20 misconceptions."""
+
+CLASSES = [
+    "References and copying",
+    "Scope and functions",
+    "Loops and ranges",
+    "Operators and data types",
+    "Input and output",
+]
+
+MISCONCEPTIONS = [
+    ("Assignment copies a list", "assignment_alias_of_list", "I expected b = a to make a separate list."),
+    ("Shallow copy of nested list is fully independent", "shallow_copy_nested", "I copied the outer list and expected nested lists to separate."),
+    ("Mutable default argument is created fresh every call", "mutable_default_arg", "I thought an empty list default was new for every call."),
+    ("is and == are the same", "is_used_for_value_compare", "I used is to compare values and expected it to compare content."),
+    ("Reassigning a parameter changes the caller variable", "parameter_reassigned", "I changed a parameter and expected the caller variable to change."),
+    ("Modifying a parameter without returning it", "param_modified_not_returned", "I modified a parameter inside a function but forgot to return it."),
+    ("Missing global declaration", "global_missing", "I assigned a global name inside a function and expected it to update."),
+    ("Call result is ignored", "return_value_ignored", "I called a function but forgot to store or use its return value."),
+    ("range stop is inclusive", "range_end_exclusive", "I expected range(a, b) to include b."),
+    ("range(len(x)) causes index out of range", "range_len_index_error", "I thought range(len(x)) could index one past the list."),
+    ("Removing or adding while iterating is safe", "list_modified_while_iterating", "I changed a list while looping and expected every item to behave normally."),
+    ("while loop updates its condition automatically", "while_no_update", "I thought a while condition variable would update by itself."),
+    ("/ gives an integer", "int_division_confusion", "I used / and expected whole-number division."),
+    ("input returns a number", "input_not_converted", "I used input directly in arithmetic and expected a number."),
+    ("= and == are interchangeable", "assign_vs_compare", "I used = or == and thought both check values."),
+    ("Strings can be changed in place", "string_item_assignment", "I tried s[0] = x and expected the string to change."),
+    ("Float arithmetic is exact", "float_equality", "I compared 0.1 + 0.2 directly with 0.3."),
+    ("print and return are the same", "print_instead_of_return", "I printed a result and thought the function returned it."),
+    ("print-only function has a usable value", "print_returns_none", "I assigned a print-only function call and expected a value."),
+    ("Return inside loop happens after the loop", "return_inside_loop", "I put return inside a loop and expected it to run after the loop."),
+]
+
+HINGLISH_MARKERS = [
+    "same variable dono ko change karta hai",
+    "nested list badal gaya",
+    "har call par nayi list milni chahiye",
+    "is se value compare ho jayegi",
+    "parameter badal kar caller variable bhi badalna chahiye",
+    "parameter change kiya lekin wapas nahi mila",
+    "global value function me badalni chahiye",
+    "result ko store kiye bina use kar raha hun",
+    "range me last number bhi ana chahiye",
+    "list ke bahar index jayega",
+    "loop chalate hue list add remove ki",
+    "condition khud badal jayegi",
+    "division se integer mil jana chahiye",
+    "input se seedha number milega",
+    "assignment aur compare ek hi hai",
+    "string ka character badal jayega",
+    "decimal add exact answer dega",
+    "print aur return same hai",
+    "print wale function ka result milega",
+    "return loop ke baad chalega",
+]

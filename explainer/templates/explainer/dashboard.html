@@ -1,0 +1,52 @@
+{% extends "explainer/base.html" %}
+{% load static %}
+{% block title %}My progress · TraceLab{% endblock %}
+{% block content %}
+<div class="dashboard-heading">
+  <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR LEARNING OVERVIEW</p><h1>Small mistakes.<br><em>Big insight.</em></h1><p class="lede">Review your attempts, follow-up answers, and concepts that may benefit from another look.</p></div>
+  <a class="button button-primary" href="{% url 'explainer:index' %}">＋ New analysis</a>
+</div>
+<div class="metrics-row">
+  <article class="metric-card"><span class="metric-label">YOUR SUBMISSIONS</span><strong>{{ submission_count }}</strong><small>saved to your account</small><span class="metric-decoration">↗</span></article>
+  <article class="metric-card metric-teal"><span class="metric-label">STUDENT ID</span><strong>{{ student_id }}</strong><small>your private learning account</small><span class="metric-decoration">◎</span></article>
+  <article class="metric-card metric-amber"><span class="metric-label">FOLLOW-UP ACCURACY</span><strong>{% if accuracy is not None %}{{ accuracy }}<small>%</small>{% else %}—{% endif %}</strong><small>{% if answer_total %}{{ answer_total }} responses recorded{% else %}No answers yet{% endif %}</small><span class="metric-decoration">✓</span></article>
+</div>
+{% if repeat %}
+<section class="repeat-banner"><span class="repeat-icon">↻</span><div><p class="eyebrow">A PATTERN WORTH NOTICING</p><h2>“{{ repeat.detected_misconception__name }}” appeared {{ repeat.total }} times.</h2><p>Try another short example to practise this concept.</p></div><span class="repeat-count">{{ repeat.total }}×</span></section>
+{% endif %}
+<div class="dashboard-grid">
+  <section class="panel class-panel">
+    <div class="panel-head"><div><p class="eyebrow">YOUR CONCEPT PULSE</p><h2>Where are your attempts landing?</h2></div><span class="quiet-chip">BY CONCEPT FAMILY</span></div>
+    {% if class_rows and submission_count %}
+    <div class="class-bars" role="img" aria-label="Submission counts by misconception class">
+      {% for row in class_rows %}
+      <div class="class-bar-row"><span class="class-bar-name">{{ row.name }}</span><div class="bar-track"><span style="width:{{ row.percent }}%"></span></div><b>{{ row.count }}</b></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><span class="empty-mark">∅</span><h3>No class data yet</h3><p>Seed the misconception catalogue to see concept trends.</p></div>{% endif %}
+  </section>
+  <section class="panel practice-panel">
+    <div class="panel-head"><div><p class="eyebrow">PRACTICE NEXT</p><h2>Topics to revisit</h2></div><span class="practice-spark" aria-hidden="true">✳</span></div>
+    {% if topic_rows %}
+      <ol class="practice-list">{% for row in topic_rows %}<li><span class="practice-rank">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ row.detected_misconception__name }}</span><b>{{ row.total }} <small>attempts</small></b></li>{% endfor %}</ol>
+    {% else %}<div class="empty-state compact"><span class="empty-mark">↗</span><h3>Practice list is clear</h3><p>Completed analyses will highlight recurring concepts here.</p></div>{% endif %}
+  </section>
+</div>
+<section class="panel students-panel">
+  <div class="panel-head"><div><p class="eyebrow">YOUR SNAPSHOT</p><h2>Learning activity</h2></div><span class="quiet-chip">ID: {{ student_id }}</span></div>
+  {% if student_rows %}
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>STUDENT ID</th><th>ATTEMPTS</th><th>FOLLOW-UP ACCURACY</th><th>LATEST ACTIVITY</th></tr></thead><tbody>
+    {% for row in student_rows %}<tr><td><span class="student-avatar">{{ row.student.name|slice:":1"|upper }}</span><strong>{{ row.student.name }}</strong></td><td>{{ row.count }}</td><td>{% if row.accuracy is not None %}<span class="accuracy-value">{{ row.accuracy }}%</span>{% else %}<span class="muted-copy">No quiz yet</span>{% endif %}</td><td>{% if row.latest %}<a class="table-link" href="{% url 'explainer:submission' row.latest.pk %}">{{ row.latest.created_at|date:"M j · g:i A" }} <span>↗</span></a>{% else %}—{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><span class="empty-mark">⌁</span><h3>Your activity will show up here</h3><p>Start an analysis to build your submission history.</p><a class="text-button" href="{% url 'explainer:index' %}">Create an analysis →</a></div>{% endif %}
+</section>
+<section class="panel submissions-panel">
+  <div class="panel-head"><div><p class="eyebrow">RECENT WORK</p><h2>Your submission history</h2></div><label class="table-search"><span aria-hidden="true">⌕</span><input type="search" id="submission-search" placeholder="Search a concept" aria-label="Search submissions"></label></div>
+  {% if submission_rows %}
+  <div class="table-wrap"><table class="data-table" id="submission-table"><thead><tr><th>STUDENT ID</th><th>DETECTED CONCEPT</th><th>MATCH</th><th>SUBMITTED</th><th></th></tr></thead><tbody>
+    {% for row in submission_rows %}{% with item=row.submission %}<tr data-search="{{ item.student.name|lower }} {% if item.detected_misconception %}{{ item.detected_misconception.name|lower }}{% endif %}"><td><strong>{{ item.student.name }}</strong></td><td>{% if item.detected_misconception %}<span class="concept-pill">{{ item.detected_misconception.name }}</span>{% else %}<span class="muted-copy">Needs clarification</span>{% endif %}</td><td><span class="confidence-mini">{{ row.confidence_percent }}%</span></td><td>{{ item.created_at|date:"M j, Y" }}</td><td><a class="table-link" href="{% url 'explainer:submission' item.pk %}" aria-label="Open submission {{ item.pk }}">Open ↗</a></td></tr>{% endwith %}{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state compact"><h3>No submissions recorded</h3><p>Once students submit code, their explanations and traces will be ready to reopen here.</p></div>{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'explainer/js/dashboard.js' %}" defer></script>{% endblock %}

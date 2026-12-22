@@ -1,0 +1,3295 @@
+[
+{
+  "model": "explainer.misconceptionclass",
+  "pk": 1,
+  "fields": {
+    "name": "References and copying"
+  }
+},
+{
+  "model": "explainer.misconceptionclass",
+  "pk": 2,
+  "fields": {
+    "name": "Scope and functions"
+  }
+},
+{
+  "model": "explainer.misconceptionclass",
+  "pk": 3,
+  "fields": {
+    "name": "Loops and ranges"
+  }
+},
+{
+  "model": "explainer.misconceptionclass",
+  "pk": 4,
+  "fields": {
+    "name": "Operators and data types"
+  }
+},
+{
+  "model": "explainer.misconceptionclass",
+  "pk": 5,
+  "fields": {
+    "name": "Input and output"
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 1,
+  "fields": {
+    "misconception_class": 1,
+    "name": "Assignment copies a list",
+    "description": "Assignment copies a list. This is a common reason for a wrong Python result.",
+    "code_signal": "assignment_alias_of_list",
+    "clarifying_question": "Did you expect b = a to make a separate list?",
+    "followup_question": "Which idea is correct for: Assignment copies a list?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Assignment copies a list means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 2,
+  "fields": {
+    "misconception_class": 1,
+    "name": "Shallow copy of nested list is fully independent",
+    "description": "Shallow copy of nested list is fully independent. This is a common reason for a wrong Python result.",
+    "code_signal": "shallow_copy_nested",
+    "clarifying_question": "Did you expect i copied the outer list and expected nested lists to separate?",
+    "followup_question": "Which idea is correct for: Shallow copy of nested list is fully independent?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Shallow copy of nested list is fully independent means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 3,
+  "fields": {
+    "misconception_class": 1,
+    "name": "Mutable default argument is created fresh every call",
+    "description": "Mutable default argument is created fresh every call. This is a common reason for a wrong Python result.",
+    "code_signal": "mutable_default_arg",
+    "clarifying_question": "Did you expect an empty list default was new for every call?",
+    "followup_question": "Which idea is correct for: Mutable default argument is created fresh every call?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Mutable default argument is created fresh every call means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 4,
+  "fields": {
+    "misconception_class": 1,
+    "name": "is and == are the same",
+    "description": "is and == are the same. This is a common reason for a wrong Python result.",
+    "code_signal": "is_used_for_value_compare",
+    "clarifying_question": "Did you expect is to compare values and expected it to compare content?",
+    "followup_question": "Which idea is correct for: is and == are the same?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. is and == are the same means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 5,
+  "fields": {
+    "misconception_class": 2,
+    "name": "Reassigning a parameter changes the caller variable",
+    "description": "Reassigning a parameter changes the caller variable. This is a common reason for a wrong Python result.",
+    "code_signal": "parameter_reassigned",
+    "clarifying_question": "Did you expect a parameter and expected the caller variable to change?",
+    "followup_question": "Which idea is correct for: Reassigning a parameter changes the caller variable?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Reassigning a parameter changes the caller variable means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 6,
+  "fields": {
+    "misconception_class": 2,
+    "name": "Modifying a parameter without returning it",
+    "description": "Modifying a parameter without returning it. This is a common reason for a wrong Python result.",
+    "code_signal": "param_modified_not_returned",
+    "clarifying_question": "Did you expect a parameter inside a function but forgot to return it?",
+    "followup_question": "Which idea is correct for: Modifying a parameter without returning it?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Modifying a parameter without returning it means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 7,
+  "fields": {
+    "misconception_class": 2,
+    "name": "Missing global declaration",
+    "description": "Missing global declaration. This is a common reason for a wrong Python result.",
+    "code_signal": "global_missing",
+    "clarifying_question": "Did you expect a global name inside a function and expected it to update?",
+    "followup_question": "Which idea is correct for: Missing global declaration?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Missing global declaration means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 8,
+  "fields": {
+    "misconception_class": 2,
+    "name": "Call result is ignored",
+    "description": "Call result is ignored. This is a common reason for a wrong Python result.",
+    "code_signal": "return_value_ignored",
+    "clarifying_question": "Did you expect i called a function but forgot to store or use its return value?",
+    "followup_question": "Which idea is correct for: Call result is ignored?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Call result is ignored means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 9,
+  "fields": {
+    "misconception_class": 3,
+    "name": "range stop is inclusive",
+    "description": "range stop is inclusive. This is a common reason for a wrong Python result.",
+    "code_signal": "range_end_exclusive",
+    "clarifying_question": "Did you expect range(a, b) to include b?",
+    "followup_question": "Which idea is correct for: range stop is inclusive?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. range stop is inclusive means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 10,
+  "fields": {
+    "misconception_class": 3,
+    "name": "range(len(x)) causes index out of range",
+    "description": "range(len(x)) causes index out of range. This is a common reason for a wrong Python result.",
+    "code_signal": "range_len_index_error",
+    "clarifying_question": "Did you expect range(len(x)) could index one past the list?",
+    "followup_question": "Which idea is correct for: range(len(x)) causes index out of range?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. range(len(x)) causes index out of range means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 11,
+  "fields": {
+    "misconception_class": 3,
+    "name": "Removing or adding while iterating is safe",
+    "description": "Removing or adding while iterating is safe. This is a common reason for a wrong Python result.",
+    "code_signal": "list_modified_while_iterating",
+    "clarifying_question": "Did you expect a list while looping and expected every item to behave normally?",
+    "followup_question": "Which idea is correct for: Removing or adding while iterating is safe?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Removing or adding while iterating is safe means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 12,
+  "fields": {
+    "misconception_class": 3,
+    "name": "while loop updates its condition automatically",
+    "description": "while loop updates its condition automatically. This is a common reason for a wrong Python result.",
+    "code_signal": "while_no_update",
+    "clarifying_question": "Did you expect a while condition variable would update by itself?",
+    "followup_question": "Which idea is correct for: while loop updates its condition automatically?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. while loop updates its condition automatically means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 13,
+  "fields": {
+    "misconception_class": 4,
+    "name": "/ gives an integer",
+    "description": "/ gives an integer. This is a common reason for a wrong Python result.",
+    "code_signal": "int_division_confusion",
+    "clarifying_question": "Did you expect / and expected whole-number division?",
+    "followup_question": "Which idea is correct for: / gives an integer?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. / gives an integer means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 14,
+  "fields": {
+    "misconception_class": 4,
+    "name": "input returns a number",
+    "description": "input returns a number. This is a common reason for a wrong Python result.",
+    "code_signal": "input_not_converted",
+    "clarifying_question": "Did you expect input directly in arithmetic and expected a number?",
+    "followup_question": "Which idea is correct for: input returns a number?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. input returns a number means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 15,
+  "fields": {
+    "misconception_class": 4,
+    "name": "= and == are interchangeable",
+    "description": "= and == are interchangeable. This is a common reason for a wrong Python result.",
+    "code_signal": "assign_vs_compare",
+    "clarifying_question": "Did you expect = or == and thought both check values?",
+    "followup_question": "Which idea is correct for: = and == are interchangeable?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. = and == are interchangeable means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 16,
+  "fields": {
+    "misconception_class": 4,
+    "name": "Strings can be changed in place",
+    "description": "Strings can be changed in place. This is a common reason for a wrong Python result.",
+    "code_signal": "string_item_assignment",
+    "clarifying_question": "Did you expect s[0] = x and expected the string to change?",
+    "followup_question": "Which idea is correct for: Strings can be changed in place?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Strings can be changed in place means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 17,
+  "fields": {
+    "misconception_class": 5,
+    "name": "Float arithmetic is exact",
+    "description": "Float arithmetic is exact. This is a common reason for a wrong Python result.",
+    "code_signal": "float_equality",
+    "clarifying_question": "Did you expect 0.1 + 0.2 directly with 0.3?",
+    "followup_question": "Which idea is correct for: Float arithmetic is exact?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Float arithmetic is exact means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 18,
+  "fields": {
+    "misconception_class": 5,
+    "name": "print and return are the same",
+    "description": "print and return are the same. This is a common reason for a wrong Python result.",
+    "code_signal": "print_instead_of_return",
+    "clarifying_question": "Did you expect a result and thought the function returned it?",
+    "followup_question": "Which idea is correct for: print and return are the same?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. print and return are the same means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 19,
+  "fields": {
+    "misconception_class": 5,
+    "name": "print-only function has a usable value",
+    "description": "print-only function has a usable value. This is a common reason for a wrong Python result.",
+    "code_signal": "print_returns_none",
+    "clarifying_question": "Did you expect a print-only function call and expected a value?",
+    "followup_question": "Which idea is correct for: print-only function has a usable value?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. print-only function has a usable value means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.misconception",
+  "pk": 20,
+  "fields": {
+    "misconception_class": 5,
+    "name": "Return inside loop happens after the loop",
+    "description": "Return inside loop happens after the loop. This is a common reason for a wrong Python result.",
+    "code_signal": "return_inside_loop",
+    "clarifying_question": "Did you expect return inside a loop and expected it to run after the loop?",
+    "followup_question": "Which idea is correct for: Return inside loop happens after the loop?",
+    "option_a": "Understand Python's actual rule",
+    "option_b": "The language guessed the intended result",
+    "option_c": "A variable always copies automatically",
+    "option_d": "The code executes only at the end",
+    "correct_option": "A",
+    "followup_feedback": "Yes. Return inside loop happens after the loop means Python follows a specific rule rather than guessing intent."
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 1,
+  "fields": {
+    "misconception": 1,
+    "text": "I expected b = a to make a separate list.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 2,
+  "fields": {
+    "misconception": 1,
+    "text": "I thought assignment copies a list",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 3,
+  "fields": {
+    "misconception": 1,
+    "text": "My Python result was wrong because of assignment copies a list",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 4,
+  "fields": {
+    "misconception": 1,
+    "text": "Bhai same variable dono ko change karta hai",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 5,
+  "fields": {
+    "misconception": 1,
+    "text": "Mujhe laga assignment copies a list",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 6,
+  "fields": {
+    "misconception": 1,
+    "text": "Code ka result alag hai, maybe assignment copies a list",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 7,
+  "fields": {
+    "misconception": 2,
+    "text": "I copied the outer list and expected nested lists to separate.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 8,
+  "fields": {
+    "misconception": 2,
+    "text": "I thought shallow copy of nested list is fully independent",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 9,
+  "fields": {
+    "misconception": 2,
+    "text": "My Python result was wrong because of shallow copy of nested list is fully independent",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 10,
+  "fields": {
+    "misconception": 2,
+    "text": "Bhai nested list badal gaya",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 11,
+  "fields": {
+    "misconception": 2,
+    "text": "Mujhe laga shallow copy of nested list is fully independent",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 12,
+  "fields": {
+    "misconception": 2,
+    "text": "Code ka result alag hai, maybe shallow copy of nested list is fully independent",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 13,
+  "fields": {
+    "misconception": 3,
+    "text": "I thought an empty list default was new for every call.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 14,
+  "fields": {
+    "misconception": 3,
+    "text": "I thought mutable default argument is created fresh every call",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 15,
+  "fields": {
+    "misconception": 3,
+    "text": "My Python result was wrong because of mutable default argument is created fresh every call",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 16,
+  "fields": {
+    "misconception": 3,
+    "text": "Bhai har call par nayi list milni chahiye",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 17,
+  "fields": {
+    "misconception": 3,
+    "text": "Mujhe laga mutable default argument is created fresh every call",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 18,
+  "fields": {
+    "misconception": 3,
+    "text": "Code ka result alag hai, maybe mutable default argument is created fresh every call",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 19,
+  "fields": {
+    "misconception": 4,
+    "text": "I used is to compare values and expected it to compare content.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 20,
+  "fields": {
+    "misconception": 4,
+    "text": "I thought is and == are the same",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 21,
+  "fields": {
+    "misconception": 4,
+    "text": "My Python result was wrong because of is and == are the same",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 22,
+  "fields": {
+    "misconception": 4,
+    "text": "Bhai is se value compare ho jayegi",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 23,
+  "fields": {
+    "misconception": 4,
+    "text": "Mujhe laga is and == are the same",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 24,
+  "fields": {
+    "misconception": 4,
+    "text": "Code ka result alag hai, maybe is and == are the same",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 25,
+  "fields": {
+    "misconception": 5,
+    "text": "I changed a parameter and expected the caller variable to change.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 26,
+  "fields": {
+    "misconception": 5,
+    "text": "I thought reassigning a parameter changes the caller variable",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 27,
+  "fields": {
+    "misconception": 5,
+    "text": "My Python result was wrong because of reassigning a parameter changes the caller variable",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 28,
+  "fields": {
+    "misconception": 5,
+    "text": "Bhai parameter badal kar caller variable bhi badalna chahiye",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 29,
+  "fields": {
+    "misconception": 5,
+    "text": "Mujhe laga reassigning a parameter changes the caller variable",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 30,
+  "fields": {
+    "misconception": 5,
+    "text": "Code ka result alag hai, maybe reassigning a parameter changes the caller variable",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 31,
+  "fields": {
+    "misconception": 6,
+    "text": "I modified a parameter inside a function but forgot to return it.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 32,
+  "fields": {
+    "misconception": 6,
+    "text": "I thought modifying a parameter without returning it",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 33,
+  "fields": {
+    "misconception": 6,
+    "text": "My Python result was wrong because of modifying a parameter without returning it",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 34,
+  "fields": {
+    "misconception": 6,
+    "text": "Bhai parameter change kiya lekin wapas nahi mila",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 35,
+  "fields": {
+    "misconception": 6,
+    "text": "Mujhe laga modifying a parameter without returning it",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 36,
+  "fields": {
+    "misconception": 6,
+    "text": "Code ka result alag hai, maybe modifying a parameter without returning it",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 37,
+  "fields": {
+    "misconception": 6,
+    "text": "Bhai function me value badli toh caller ko milni chahiye",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 38,
+  "fields": {
+    "misconception": 7,
+    "text": "I assigned a global name inside a function and expected it to update.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 39,
+  "fields": {
+    "misconception": 7,
+    "text": "I thought missing global declaration",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 40,
+  "fields": {
+    "misconception": 7,
+    "text": "My Python result was wrong because of missing global declaration",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 41,
+  "fields": {
+    "misconception": 7,
+    "text": "Bhai global value function me badalni chahiye",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 42,
+  "fields": {
+    "misconception": 7,
+    "text": "Mujhe laga missing global declaration",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 43,
+  "fields": {
+    "misconception": 7,
+    "text": "Code ka result alag hai, maybe missing global declaration",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 44,
+  "fields": {
+    "misconception": 8,
+    "text": "I called a function but forgot to store or use its return value.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 45,
+  "fields": {
+    "misconception": 8,
+    "text": "I thought call result is ignored",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 46,
+  "fields": {
+    "misconception": 8,
+    "text": "My Python result was wrong because of call result is ignored",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 47,
+  "fields": {
+    "misconception": 8,
+    "text": "Bhai result ko store kiye bina use kar raha hun",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 48,
+  "fields": {
+    "misconception": 8,
+    "text": "Mujhe laga call result is ignored",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 49,
+  "fields": {
+    "misconception": 8,
+    "text": "Code ka result alag hai, maybe call result is ignored",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 50,
+  "fields": {
+    "misconception": 9,
+    "text": "I expected range(a, b) to include b.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 51,
+  "fields": {
+    "misconception": 9,
+    "text": "I thought range stop is inclusive",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 52,
+  "fields": {
+    "misconception": 9,
+    "text": "My Python result was wrong because of range stop is inclusive",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 53,
+  "fields": {
+    "misconception": 9,
+    "text": "Bhai range me last number bhi ana chahiye",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 54,
+  "fields": {
+    "misconception": 9,
+    "text": "Mujhe laga range stop is inclusive",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 55,
+  "fields": {
+    "misconception": 9,
+    "text": "Code ka result alag hai, maybe range stop is inclusive",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 56,
+  "fields": {
+    "misconception": 10,
+    "text": "I thought range(len(x)) could index one past the list.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 57,
+  "fields": {
+    "misconception": 10,
+    "text": "I thought range(len(x)) causes index out of range",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 58,
+  "fields": {
+    "misconception": 10,
+    "text": "My Python result was wrong because of range(len(x)) causes index out of range",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 59,
+  "fields": {
+    "misconception": 10,
+    "text": "Bhai list ke bahar index jayega",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 60,
+  "fields": {
+    "misconception": 10,
+    "text": "Mujhe laga range(len(x)) causes index out of range",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 61,
+  "fields": {
+    "misconception": 10,
+    "text": "Code ka result alag hai, maybe range(len(x)) causes index out of range",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 62,
+  "fields": {
+    "misconception": 11,
+    "text": "I changed a list while looping and expected every item to behave normally.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 63,
+  "fields": {
+    "misconception": 11,
+    "text": "I thought removing or adding while iterating is safe",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 64,
+  "fields": {
+    "misconception": 11,
+    "text": "My Python result was wrong because of removing or adding while iterating is safe",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 65,
+  "fields": {
+    "misconception": 11,
+    "text": "Bhai loop chalate hue list add remove ki",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 66,
+  "fields": {
+    "misconception": 11,
+    "text": "Mujhe laga removing or adding while iterating is safe",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 67,
+  "fields": {
+    "misconception": 11,
+    "text": "Code ka result alag hai, maybe removing or adding while iterating is safe",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 68,
+  "fields": {
+    "misconception": 12,
+    "text": "I thought a while condition variable would update by itself.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 69,
+  "fields": {
+    "misconception": 12,
+    "text": "I thought while loop updates its condition automatically",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 70,
+  "fields": {
+    "misconception": 12,
+    "text": "My Python result was wrong because of while loop updates its condition automatically",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 71,
+  "fields": {
+    "misconception": 12,
+    "text": "Bhai condition khud badal jayegi",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 72,
+  "fields": {
+    "misconception": 12,
+    "text": "Mujhe laga while loop updates its condition automatically",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 73,
+  "fields": {
+    "misconception": 12,
+    "text": "Code ka result alag hai, maybe while loop updates its condition automatically",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 74,
+  "fields": {
+    "misconception": 13,
+    "text": "I used / and expected whole-number division.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 75,
+  "fields": {
+    "misconception": 13,
+    "text": "I thought / gives an integer",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 76,
+  "fields": {
+    "misconception": 13,
+    "text": "My Python result was wrong because of / gives an integer",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 77,
+  "fields": {
+    "misconception": 13,
+    "text": "Bhai division se integer mil jana chahiye",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 78,
+  "fields": {
+    "misconception": 13,
+    "text": "Mujhe laga / gives an integer",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 79,
+  "fields": {
+    "misconception": 13,
+    "text": "Code ka result alag hai, maybe / gives an integer",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 80,
+  "fields": {
+    "misconception": 14,
+    "text": "I used input directly in arithmetic and expected a number.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 81,
+  "fields": {
+    "misconception": 14,
+    "text": "I thought input returns a number",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 82,
+  "fields": {
+    "misconception": 14,
+    "text": "My Python result was wrong because of input returns a number",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 83,
+  "fields": {
+    "misconception": 14,
+    "text": "Bhai input se seedha number milega",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 84,
+  "fields": {
+    "misconception": 14,
+    "text": "Mujhe laga input returns a number",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 85,
+  "fields": {
+    "misconception": 14,
+    "text": "Code ka result alag hai, maybe input returns a number",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 86,
+  "fields": {
+    "misconception": 15,
+    "text": "I used = or == and thought both check values.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 87,
+  "fields": {
+    "misconception": 15,
+    "text": "I thought = and == are interchangeable",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 88,
+  "fields": {
+    "misconception": 15,
+    "text": "My Python result was wrong because of = and == are interchangeable",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 89,
+  "fields": {
+    "misconception": 15,
+    "text": "Bhai assignment aur compare ek hi hai",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 90,
+  "fields": {
+    "misconception": 15,
+    "text": "Mujhe laga = and == are interchangeable",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 91,
+  "fields": {
+    "misconception": 15,
+    "text": "Code ka result alag hai, maybe = and == are interchangeable",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 92,
+  "fields": {
+    "misconception": 16,
+    "text": "I tried s[0] = x and expected the string to change.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 93,
+  "fields": {
+    "misconception": 16,
+    "text": "I thought strings can be changed in place",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 94,
+  "fields": {
+    "misconception": 16,
+    "text": "My Python result was wrong because of strings can be changed in place",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 95,
+  "fields": {
+    "misconception": 16,
+    "text": "Bhai string ka character badal jayega",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 96,
+  "fields": {
+    "misconception": 16,
+    "text": "Mujhe laga strings can be changed in place",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 97,
+  "fields": {
+    "misconception": 16,
+    "text": "Code ka result alag hai, maybe strings can be changed in place",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 98,
+  "fields": {
+    "misconception": 17,
+    "text": "I compared 0.1 + 0.2 directly with 0.3.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 99,
+  "fields": {
+    "misconception": 17,
+    "text": "I thought float arithmetic is exact",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 100,
+  "fields": {
+    "misconception": 17,
+    "text": "My Python result was wrong because of float arithmetic is exact",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 101,
+  "fields": {
+    "misconception": 17,
+    "text": "Bhai decimal add exact answer dega",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 102,
+  "fields": {
+    "misconception": 17,
+    "text": "Mujhe laga float arithmetic is exact",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 103,
+  "fields": {
+    "misconception": 17,
+    "text": "Code ka result alag hai, maybe float arithmetic is exact",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 104,
+  "fields": {
+    "misconception": 18,
+    "text": "I printed a result and thought the function returned it.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 105,
+  "fields": {
+    "misconception": 18,
+    "text": "I thought print and return are the same",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 106,
+  "fields": {
+    "misconception": 18,
+    "text": "My Python result was wrong because of print and return are the same",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 107,
+  "fields": {
+    "misconception": 18,
+    "text": "Bhai print aur return same hai",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 108,
+  "fields": {
+    "misconception": 18,
+    "text": "Mujhe laga print and return are the same",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 109,
+  "fields": {
+    "misconception": 18,
+    "text": "Code ka result alag hai, maybe print and return are the same",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 110,
+  "fields": {
+    "misconception": 18,
+    "text": "I thought print gives a value back to the caller.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 111,
+  "fields": {
+    "misconception": 19,
+    "text": "I assigned a print-only function call and expected a value.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 112,
+  "fields": {
+    "misconception": 19,
+    "text": "I thought print-only function has a usable value",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 113,
+  "fields": {
+    "misconception": 19,
+    "text": "My Python result was wrong because of print-only function has a usable value",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 114,
+  "fields": {
+    "misconception": 19,
+    "text": "Bhai print wale function ka result milega",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 115,
+  "fields": {
+    "misconception": 19,
+    "text": "Mujhe laga print-only function has a usable value",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 116,
+  "fields": {
+    "misconception": 19,
+    "text": "Code ka result alag hai, maybe print-only function has a usable value",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 117,
+  "fields": {
+    "misconception": 20,
+    "text": "I put return inside a loop and expected it to run after the loop.",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 118,
+  "fields": {
+    "misconception": 20,
+    "text": "I thought return inside loop happens after the loop",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 119,
+  "fields": {
+    "misconception": 20,
+    "text": "My Python result was wrong because of return inside loop happens after the loop",
+    "language": "english"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 120,
+  "fields": {
+    "misconception": 20,
+    "text": "Bhai return loop ke baad chalega",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 121,
+  "fields": {
+    "misconception": 20,
+    "text": "Mujhe laga return inside loop happens after the loop",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.examplenote",
+  "pk": 122,
+  "fields": {
+    "misconception": 20,
+    "text": "Code ka result alag hai, maybe return inside loop happens after the loop",
+    "language": "hinglish"
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 1,
+  "fields": {
+    "misconception": 1,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected b = a to make a separate list."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 2,
+  "fields": {
+    "misconception": 1,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles assignment copies a list differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 3,
+  "fields": {
+    "misconception": 1,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for assignment copies a list."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 4,
+  "fields": {
+    "misconception": 1,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected b = a to make a separate list. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 5,
+  "fields": {
+    "misconception": 1,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for assignment copies a list, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 6,
+  "fields": {
+    "misconception": 1,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for assignment copies a list, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 7,
+  "fields": {
+    "misconception": 1,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat assignment copies a list as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 8,
+  "fields": {
+    "misconception": 1,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 9,
+  "fields": {
+    "misconception": 1,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I expected b = a to make a separate list. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 10,
+  "fields": {
+    "misconception": 2,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected i copied the outer list and expected nested lists to separate."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 11,
+  "fields": {
+    "misconception": 2,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles shallow copy of nested list is fully independent differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 12,
+  "fields": {
+    "misconception": 2,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for shallow copy of nested list is fully independent."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 13,
+  "fields": {
+    "misconception": 2,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected i copied the outer list and expected nested lists to separate. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 14,
+  "fields": {
+    "misconception": 2,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for shallow copy of nested list is fully independent, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 15,
+  "fields": {
+    "misconception": 2,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for shallow copy of nested list is fully independent, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 16,
+  "fields": {
+    "misconception": 2,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat shallow copy of nested list is fully independent as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 17,
+  "fields": {
+    "misconception": 2,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 18,
+  "fields": {
+    "misconception": 2,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I copied the outer list and expected nested lists to separate. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 19,
+  "fields": {
+    "misconception": 3,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected an empty list default was new for every call."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 20,
+  "fields": {
+    "misconception": 3,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles mutable default argument is created fresh every call differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 21,
+  "fields": {
+    "misconception": 3,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for mutable default argument is created fresh every call."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 22,
+  "fields": {
+    "misconception": 3,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected an empty list default was new for every call. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 23,
+  "fields": {
+    "misconception": 3,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for mutable default argument is created fresh every call, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 24,
+  "fields": {
+    "misconception": 3,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for mutable default argument is created fresh every call, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 25,
+  "fields": {
+    "misconception": 3,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat mutable default argument is created fresh every call as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 26,
+  "fields": {
+    "misconception": 3,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 27,
+  "fields": {
+    "misconception": 3,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I thought an empty list default was new for every call. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 28,
+  "fields": {
+    "misconception": 4,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected is to compare values and expected it to compare content."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 29,
+  "fields": {
+    "misconception": 4,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles is and == are the same differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 30,
+  "fields": {
+    "misconception": 4,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for is and == are the same."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 31,
+  "fields": {
+    "misconception": 4,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected is to compare values and expected it to compare content. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 32,
+  "fields": {
+    "misconception": 4,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for is and == are the same, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 33,
+  "fields": {
+    "misconception": 4,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for is and == are the same, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 34,
+  "fields": {
+    "misconception": 4,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat is and == are the same as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 35,
+  "fields": {
+    "misconception": 4,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 36,
+  "fields": {
+    "misconception": 4,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I used is to compare values and expected it to compare content. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 37,
+  "fields": {
+    "misconception": 5,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a parameter and expected the caller variable to change."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 38,
+  "fields": {
+    "misconception": 5,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles reassigning a parameter changes the caller variable differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 39,
+  "fields": {
+    "misconception": 5,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for reassigning a parameter changes the caller variable."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 40,
+  "fields": {
+    "misconception": 5,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a parameter and expected the caller variable to change. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 41,
+  "fields": {
+    "misconception": 5,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for reassigning a parameter changes the caller variable, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 42,
+  "fields": {
+    "misconception": 5,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for reassigning a parameter changes the caller variable, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 43,
+  "fields": {
+    "misconception": 5,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat reassigning a parameter changes the caller variable as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 44,
+  "fields": {
+    "misconception": 5,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 45,
+  "fields": {
+    "misconception": 5,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I changed a parameter and expected the caller variable to change. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 46,
+  "fields": {
+    "misconception": 6,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a parameter inside a function but forgot to return it."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 47,
+  "fields": {
+    "misconception": 6,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles modifying a parameter without returning it differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 48,
+  "fields": {
+    "misconception": 6,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for modifying a parameter without returning it."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 49,
+  "fields": {
+    "misconception": 6,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a parameter inside a function but forgot to return it. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 50,
+  "fields": {
+    "misconception": 6,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for modifying a parameter without returning it, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 51,
+  "fields": {
+    "misconception": 6,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for modifying a parameter without returning it, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 52,
+  "fields": {
+    "misconception": 6,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat modifying a parameter without returning it as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 53,
+  "fields": {
+    "misconception": 6,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 54,
+  "fields": {
+    "misconception": 6,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I modified a parameter inside a function but forgot to return it. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 55,
+  "fields": {
+    "misconception": 7,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a global name inside a function and expected it to update."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 56,
+  "fields": {
+    "misconception": 7,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles missing global declaration differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 57,
+  "fields": {
+    "misconception": 7,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for missing global declaration."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 58,
+  "fields": {
+    "misconception": 7,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a global name inside a function and expected it to update. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 59,
+  "fields": {
+    "misconception": 7,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for missing global declaration, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 60,
+  "fields": {
+    "misconception": 7,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for missing global declaration, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 61,
+  "fields": {
+    "misconception": 7,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat missing global declaration as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 62,
+  "fields": {
+    "misconception": 7,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 63,
+  "fields": {
+    "misconception": 7,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I assigned a global name inside a function and expected it to update. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 64,
+  "fields": {
+    "misconception": 8,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected i called a function but forgot to store or use its return value."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 65,
+  "fields": {
+    "misconception": 8,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles call result is ignored differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 66,
+  "fields": {
+    "misconception": 8,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for call result is ignored."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 67,
+  "fields": {
+    "misconception": 8,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected i called a function but forgot to store or use its return value. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 68,
+  "fields": {
+    "misconception": 8,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for call result is ignored, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 69,
+  "fields": {
+    "misconception": 8,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for call result is ignored, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 70,
+  "fields": {
+    "misconception": 8,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat call result is ignored as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 71,
+  "fields": {
+    "misconception": 8,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 72,
+  "fields": {
+    "misconception": 8,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I called a function but forgot to store or use its return value. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 73,
+  "fields": {
+    "misconception": 9,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected range(a, b) to include b."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 74,
+  "fields": {
+    "misconception": 9,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles range stop is inclusive differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 75,
+  "fields": {
+    "misconception": 9,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for range stop is inclusive."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 76,
+  "fields": {
+    "misconception": 9,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected range(a, b) to include b. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 77,
+  "fields": {
+    "misconception": 9,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for range stop is inclusive, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 78,
+  "fields": {
+    "misconception": 9,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for range stop is inclusive, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 79,
+  "fields": {
+    "misconception": 9,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat range stop is inclusive as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 80,
+  "fields": {
+    "misconception": 9,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 81,
+  "fields": {
+    "misconception": 9,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I expected range(a, b) to include b. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 82,
+  "fields": {
+    "misconception": 10,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected range(len(x)) could index one past the list."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 83,
+  "fields": {
+    "misconception": 10,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles range(len(x)) causes index out of range differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 84,
+  "fields": {
+    "misconception": 10,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for range(len(x)) causes index out of range."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 85,
+  "fields": {
+    "misconception": 10,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected range(len(x)) could index one past the list. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 86,
+  "fields": {
+    "misconception": 10,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for range(len(x)) causes index out of range, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 87,
+  "fields": {
+    "misconception": 10,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for range(len(x)) causes index out of range, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 88,
+  "fields": {
+    "misconception": 10,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat range(len(x)) causes index out of range as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 89,
+  "fields": {
+    "misconception": 10,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 90,
+  "fields": {
+    "misconception": 10,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I thought range(len(x)) could index one past the list. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 91,
+  "fields": {
+    "misconception": 11,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a list while looping and expected every item to behave normally."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 92,
+  "fields": {
+    "misconception": 11,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles removing or adding while iterating is safe differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 93,
+  "fields": {
+    "misconception": 11,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for removing or adding while iterating is safe."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 94,
+  "fields": {
+    "misconception": 11,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a list while looping and expected every item to behave normally. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 95,
+  "fields": {
+    "misconception": 11,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for removing or adding while iterating is safe, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 96,
+  "fields": {
+    "misconception": 11,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for removing or adding while iterating is safe, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 97,
+  "fields": {
+    "misconception": 11,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat removing or adding while iterating is safe as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 98,
+  "fields": {
+    "misconception": 11,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 99,
+  "fields": {
+    "misconception": 11,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I changed a list while looping and expected every item to behave normally. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 100,
+  "fields": {
+    "misconception": 12,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a while condition variable would update by itself."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 101,
+  "fields": {
+    "misconception": 12,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles while loop updates its condition automatically differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 102,
+  "fields": {
+    "misconception": 12,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for while loop updates its condition automatically."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 103,
+  "fields": {
+    "misconception": 12,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a while condition variable would update by itself. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 104,
+  "fields": {
+    "misconception": 12,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for while loop updates its condition automatically, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 105,
+  "fields": {
+    "misconception": 12,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for while loop updates its condition automatically, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 106,
+  "fields": {
+    "misconception": 12,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat while loop updates its condition automatically as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 107,
+  "fields": {
+    "misconception": 12,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 108,
+  "fields": {
+    "misconception": 12,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I thought a while condition variable would update by itself. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 109,
+  "fields": {
+    "misconception": 13,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected / and expected whole-number division."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 110,
+  "fields": {
+    "misconception": 13,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles / gives an integer differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 111,
+  "fields": {
+    "misconception": 13,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for / gives an integer."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 112,
+  "fields": {
+    "misconception": 13,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected / and expected whole-number division. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 113,
+  "fields": {
+    "misconception": 13,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for / gives an integer, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 114,
+  "fields": {
+    "misconception": 13,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for / gives an integer, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 115,
+  "fields": {
+    "misconception": 13,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat / gives an integer as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 116,
+  "fields": {
+    "misconception": 13,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 117,
+  "fields": {
+    "misconception": 13,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I used / and expected whole-number division. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 118,
+  "fields": {
+    "misconception": 14,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected input directly in arithmetic and expected a number."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 119,
+  "fields": {
+    "misconception": 14,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles input returns a number differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 120,
+  "fields": {
+    "misconception": 14,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for input returns a number."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 121,
+  "fields": {
+    "misconception": 14,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected input directly in arithmetic and expected a number. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 122,
+  "fields": {
+    "misconception": 14,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for input returns a number, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 123,
+  "fields": {
+    "misconception": 14,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for input returns a number, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 124,
+  "fields": {
+    "misconception": 14,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat input returns a number as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 125,
+  "fields": {
+    "misconception": 14,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 126,
+  "fields": {
+    "misconception": 14,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I used input directly in arithmetic and expected a number. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 127,
+  "fields": {
+    "misconception": 15,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected = or == and thought both check values."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 128,
+  "fields": {
+    "misconception": 15,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles = and == are interchangeable differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 129,
+  "fields": {
+    "misconception": 15,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for = and == are interchangeable."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 130,
+  "fields": {
+    "misconception": 15,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected = or == and thought both check values. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 131,
+  "fields": {
+    "misconception": 15,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for = and == are interchangeable, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 132,
+  "fields": {
+    "misconception": 15,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for = and == are interchangeable, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 133,
+  "fields": {
+    "misconception": 15,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat = and == are interchangeable as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 134,
+  "fields": {
+    "misconception": 15,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 135,
+  "fields": {
+    "misconception": 15,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I used = or == and thought both check values. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 136,
+  "fields": {
+    "misconception": 16,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected s[0] = x and expected the string to change."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 137,
+  "fields": {
+    "misconception": 16,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles strings can be changed in place differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 138,
+  "fields": {
+    "misconception": 16,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for strings can be changed in place."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 139,
+  "fields": {
+    "misconception": 16,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected s[0] = x and expected the string to change. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 140,
+  "fields": {
+    "misconception": 16,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for strings can be changed in place, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 141,
+  "fields": {
+    "misconception": 16,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for strings can be changed in place, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 142,
+  "fields": {
+    "misconception": 16,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat strings can be changed in place as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 143,
+  "fields": {
+    "misconception": 16,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 144,
+  "fields": {
+    "misconception": 16,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I tried s[0] = x and expected the string to change. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 145,
+  "fields": {
+    "misconception": 17,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected 0.1 + 0.2 directly with 0.3."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 146,
+  "fields": {
+    "misconception": 17,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles float arithmetic is exact differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 147,
+  "fields": {
+    "misconception": 17,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for float arithmetic is exact."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 148,
+  "fields": {
+    "misconception": 17,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected 0.1 + 0.2 directly with 0.3. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 149,
+  "fields": {
+    "misconception": 17,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for float arithmetic is exact, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 150,
+  "fields": {
+    "misconception": 17,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for float arithmetic is exact, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 151,
+  "fields": {
+    "misconception": 17,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat float arithmetic is exact as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 152,
+  "fields": {
+    "misconception": 17,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 153,
+  "fields": {
+    "misconception": 17,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I compared 0.1 + 0.2 directly with 0.3. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 154,
+  "fields": {
+    "misconception": 18,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a result and thought the function returned it."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 155,
+  "fields": {
+    "misconception": 18,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles print and return are the same differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 156,
+  "fields": {
+    "misconception": 18,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for print and return are the same."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 157,
+  "fields": {
+    "misconception": 18,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a result and thought the function returned it. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 158,
+  "fields": {
+    "misconception": 18,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for print and return are the same, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 159,
+  "fields": {
+    "misconception": 18,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for print and return are the same, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 160,
+  "fields": {
+    "misconception": 18,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat print and return are the same as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 161,
+  "fields": {
+    "misconception": 18,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 162,
+  "fields": {
+    "misconception": 18,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I printed a result and thought the function returned it. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 163,
+  "fields": {
+    "misconception": 19,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected a print-only function call and expected a value."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 164,
+  "fields": {
+    "misconception": 19,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles print-only function has a usable value differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 165,
+  "fields": {
+    "misconception": 19,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for print-only function has a usable value."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 166,
+  "fields": {
+    "misconception": 19,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected a print-only function call and expected a value. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 167,
+  "fields": {
+    "misconception": 19,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for print-only function has a usable value, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 168,
+  "fields": {
+    "misconception": 19,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for print-only function has a usable value, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 169,
+  "fields": {
+    "misconception": 19,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat print-only function has a usable value as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 170,
+  "fields": {
+    "misconception": 19,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 171,
+  "fields": {
+    "misconception": 19,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I assigned a print-only function call and expected a value. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 172,
+  "fields": {
+    "misconception": 20,
+    "level": "simple",
+    "part": "thought",
+    "text": "You may have expected return inside a loop and expected it to run after the loop."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 173,
+  "fields": {
+    "misconception": 20,
+    "level": "simple",
+    "part": "why",
+    "text": "This idea does not work because Python handles return inside loop happens after the loop differently."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 174,
+  "fields": {
+    "misconception": 20,
+    "level": "simple",
+    "part": "correct",
+    "text": "Correct idea: Python applies the rule for return inside loop happens after the loop."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 175,
+  "fields": {
+    "misconception": 20,
+    "level": "normal",
+    "part": "thought",
+    "text": "You probably expected return inside a loop and expected it to run after the loop. The code, however, follows Python's normal rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 176,
+  "fields": {
+    "misconception": 20,
+    "level": "normal",
+    "part": "why",
+    "text": "Python follows the rule for return inside loop happens after the loop, so the result may differ from the intention in the note."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 177,
+  "fields": {
+    "misconception": 20,
+    "level": "normal",
+    "part": "correct",
+    "text": "Apply the Python rule for return inside loop happens after the loop, test it with a tiny example, and trace the exact variables."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 178,
+  "fields": {
+    "misconception": 20,
+    "level": "detailed",
+    "part": "thought",
+    "text": "Your mental model appears to treat return inside loop happens after the loop as a language guess about intent. Python instead applies a precise rule."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 179,
+  "fields": {
+    "misconception": 20,
+    "level": "detailed",
+    "part": "why",
+    "text": "The relevant Python rule is not based on intent. Names, objects, scope, iteration, or types determine the actual behaviour."
+  }
+},
+{
+  "model": "explainer.explanation",
+  "pk": 180,
+  "fields": {
+    "misconception": 20,
+    "level": "detailed",
+    "part": "correct",
+    "text": "Correct idea with Python rule: I put return inside a loop and expected it to run after the loop. Compare the relevant object, scope, type, or control-flow behaviour before changing code."
+  }
+}
+]
